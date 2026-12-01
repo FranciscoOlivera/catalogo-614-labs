@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Catálogo de servicios 614 Labs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, a.btn, .chip, .svc-tab, .q-chip { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root{
+        color-scheme: light;
+        /* Paleta de marca 614 Labs — tomada del logo: fondo azul marino
+           profundo y degradado azul → cian → verde del "614". */
+        --bg:#eef5fa;
+        --bg2:#ffffff;
+        --panel:#ffffff;
+        --panel2:#e8f1f8;
+        --line:#c3d7e6;
+        --line-soft:#dde9f2;
+        --ink:#0a1e33;
+        --muted:#3d5a73;
+        --faint:#6b8aa3;
+        --navy:#0a1e33;
+        --navy-2:#143656;
+        --blue:#006eb8;
+        --blue-bright:#0096ff;
+        --cyan:#00b8e6;
+        --teal:#00c896;
+        --brand-green:#1db954;
+        --grad:linear-gradient(90deg,#0096ff 0%,#00c2ff 38%,#00d9a6 72%,#34d97b 100%);
+        --blue-soft:#e6f3fb;
+        --gold:#0a9b6e;
+        --gold-soft:#e6f7ef;
+        --green:#1db954;
+        --green-dark:#0e7a4a;
+        --amber:#0a7d6e;
+        --amber-soft:#e6f7f2;
+        --radius:4px;
+        --shadow:0 1px 2px rgba(10,30,51,.05), 0 8px 24px rgba(10,30,51,.06);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          color-scheme: dark;
+          --bg:#071523;
+          --bg2:#0a1e33;
+          --panel:#0f2a44;
+          --panel2:#143656;
+          --line:#1e4566;
+          --line-soft:#16344e;
+          --ink:#edf6fd;
+          --muted:#a9c6db;
+          --faint:#7fa3bc;
+          --navy:#d6eaf8;
+          --navy-2:#1c4266;
+          --blue:#4db8ff;
+          --blue-bright:#00c2ff;
+          --cyan:#00c2ff;
+          --teal:#00d9a6;
+          --brand-green:#34d97b;
+          --blue-soft:#12314d;
+          --gold:#34d97b;
+          --gold-soft:#0f2f28;
+          --green:#34d97b;
+          --green-dark:#25d366;
+          --amber:#5eead4;
+          --amber-soft:#0f2f28;
+          --shadow:0 10px 30px rgba(0,0,0,.4);
+        }
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"IBM Plex Sans", system-ui, sans-serif;
+        font-size:16px;
+        line-height:1.65;
+        -webkit-font-smoothing:antialiased;
+        text-rendering:optimizeLegibility;
+      }
+      h1,h2,h3,.display{ font-family:"IBM Plex Serif", Georgia, serif; letter-spacing:-.01em; font-weight:600; }
+      ::selection{ background:#0a1e33; color:#fff; }
+      a{ color:var(--blue); }
+      img{ max-width:100%; display:block; }
+      .wrap{ max-width:1160px; margin:0 auto; padding:0 24px; }
+      @media (max-width:640px){ .wrap{ padding:0 18px; } }
+
+      /* ---------- utility strip + top bar ---------- */
+      .utility{
+        background:var(--navy); color:rgba(255,255,255,.82);
+        font-size:.76rem; letter-spacing:.02em;
+      }
+      @media (prefers-color-scheme: dark){ .utility{ background:#050f1a; border-bottom:1px solid var(--line); } }
+      .utility-in{ display:flex; justify-content:space-between; gap:16px; padding:7px 0; flex-wrap:wrap; }
+      .utility a{ color:#fff; text-decoration:none; font-weight:600; }
+      .utility a:hover{ text-decoration:underline; text-underline-offset:3px; }
+      .topbar{
+        position:sticky; top:0; z-index:50;
+        background:var(--bg2); border-bottom:1px solid var(--line);
+        box-shadow:0 1px 0 rgba(10,30,51,.02);
+      }
+      @media (prefers-color-scheme: light){ .topbar{ background:rgba(255,255,255,.98); backdrop-filter:saturate(1.1) blur(6px); } }
+      .topbar-in{ display:flex; align-items:center; gap:14px; padding:14px 0; }
+      .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); }
+      .brand .flask{
+        width:42px; height:42px; background:var(--navy); border-radius:4px;
+        display:grid; place-items:center; color:#fff; flex:none;
+      }
+      @media (prefers-color-scheme: dark){ .brand .flask{ background:#edf6fd; color:#0a1e33; } }
+      .brand b{ font-family:"IBM Plex Serif",serif; font-size:1.14rem; letter-spacing:.01em; font-weight:700; line-height:1.1; }
+      .brand b span{ color:var(--blue); font-weight:700; }
+      .brand small{ display:block; font-size:.66rem; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; font-family:"IBM Plex Sans",sans-serif; font-weight:600; margin-top:2px; }
+      .brand-logo{ height:52px; width:auto; max-width:230px; object-fit:cover; border-radius:4px; display:block; }
+      @media (max-width:640px){ .brand-logo{ height:44px; max-width:186px; } }
+      .hero-logo-banner{ margin:0 0 38px; border-radius:6px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); background:#0a1e33; }
+      .hero-logo-banner img{ width:100%; height:auto; display:block; }
+      @media (max-width:640px){ .hero-logo-banner{ margin-bottom:26px; } }
+      .topnav{ margin-left:auto; display:flex; gap:2px; align-items:center; }
+      .topnav a{
+        color:var(--muted); text-decoration:none; font-size:.88rem; font-weight:500;
+        padding:9px 13px; border-radius:4px; letter-spacing:.01em;
+      }
+      .topnav a:hover{ color:var(--ink); background:var(--panel2); }
+      @media (max-width:640px){ .topnav a:not(.btn){ display:none; } .utility-in span:first-child{ display:none; } }
+
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        font-weight:600; font-size:.92rem; text-decoration:none; cursor:pointer;
+        border-radius:4px; padding:12px 22px; border:1px solid transparent;
+        transition:background .15s ease, border-color .15s ease, color .15s ease;
+        font-family:"IBM Plex Sans",sans-serif; letter-spacing:.01em;
+      }
+      .btn:active{ transform:scale(.99); }
+      .btn-wa{ background:#25D366; color:#05301a; border-color:#25D366; box-shadow:0 2px 10px rgba(37,211,102,.35); }
+      .btn-wa:hover{ background:#1ec95e; color:#05301a; border-color:#1ec95e; }
+      .topnav .btn-wa{ background:#25D366; color:#05301a; border-color:#1eb85a; }
+      .topnav .btn-wa:hover{ background:#1ec95e; color:#05301a; }
+      .btn-cyan, .btn-primary{ background:var(--navy); color:#fff; }
+      @media (prefers-color-scheme: dark){ .btn-cyan, .btn-primary{ background:#edf6fd; color:#0a1e33; } }
+      .btn-cyan:hover, .btn-primary:hover{ background:var(--navy-2); }
+      @media (prefers-color-scheme: dark){ .btn-cyan:hover, .btn-primary:hover{ background:#ffffff; } }
+      .btn-ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
+      .btn-ghost:hover{ border-color:var(--navy); color:var(--navy); }
+      .btn-sm{ padding:8px 14px; font-size:.86rem; }
+
+      /* ---------- hero ---------- */
+      .hero{ padding:64px 0 0; background:var(--bg2); border-bottom:1px solid var(--line); }
+      .hero-grid{ display:grid; grid-template-columns:1.08fr .92fr; gap:56px; align-items:start; padding-bottom:48px; }
+      @media (max-width:880px){ .hero-grid{ grid-template-columns:1fr; gap:36px; padding-bottom:36px; } .hero{ padding-top:44px; } }
+      .hero-eyebrow{
+        display:flex; align-items:center; gap:12px;
+        color:var(--blue); font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+      }
+      .hero-eyebrow::before{ content:""; width:32px; height:2px; background:var(--grad); flex:none; }
+      .hero-tag{
+        display:inline-flex; align-items:center; gap:8px;
+        border:1px solid var(--line); background:var(--bg);
+        color:var(--muted); font-size:.82rem; font-weight:500;
+        padding:7px 13px; border-radius:999px;
+      }
+      .hero-tag .dot{ width:8px; height:8px; border-radius:50%; background:var(--green); flex:none; }
+      .hero h1{
+        font-size:clamp(2.15rem, 4.6vw, 3.25rem); line-height:1.08; margin:18px 0 18px; font-weight:600; color:var(--ink); letter-spacing:-.02em; text-wrap:balance;
+      }
+      .hero h1 .c{ color:var(--blue); }
+      .hero h1 .m{ color:var(--ink); }
+      .hero p.lead{ color:var(--muted); font-size:1.06rem; line-height:1.7; margin:0 0 28px; max-width:36rem; }
+      .hero-ctas{ display:flex; gap:12px; flex-wrap:wrap; }
+      .hero-points{ display:flex; gap:18px; flex-wrap:wrap; margin-top:28px; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line-soft); padding-top:20px; }
+      .hero-points span{ display:inline-flex; align-items:center; gap:7px; }
+      .hero-points svg{ color:var(--blue); flex:none; }
+      .hero-stats{
+        display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line);
+      }
+      @media (max-width:640px){ .hero-stats{ grid-template-columns:1fr 1fr; } }
+      .hero-stats div{ padding:18px 20px 20px; border-right:1px solid var(--line-soft); }
+      .hero-stats div:last-child{ border-right:none; }
+      @media (max-width:640px){ .hero-stats div:nth-child(2){ border-right:none; } .hero-stats div:nth-child(1), .hero-stats div:nth-child(2){ border-bottom:1px solid var(--line-soft); } }
+      .hero-stats b{ display:block; font-family:"IBM Plex Serif",serif; font-size:1.28rem; font-weight:700; color:var(--navy); line-height:1.1; }
+      .hero-stats small{ display:block; color:var(--muted); font-size:.78rem; line-height:1.45; margin-top:4px; }
+
+      .hero-visual{ position:relative; }
+      .hero-panel{
+        background:var(--grad) top / 100% 3px no-repeat, var(--panel);
+        border:1px solid var(--line); border-radius:6px;
+        box-shadow:var(--shadow); overflow:hidden;
+      }
+      .hero-panel-head{
+        background:var(--navy); color:#fff; padding:20px 24px;
+        display:flex; align-items:center; justify-content:space-between; gap:12px;
+      }
+      @media (prefers-color-scheme: dark){ .hero-panel-head{ background:#050f1a; } }
+      .hero-panel-head b{ font-family:"IBM Plex Serif",serif; font-size:1rem; font-weight:600; display:block; }
+      .hero-panel-head small{ color:rgba(255,255,255,.72); font-size:.78rem; }
+      .hero-panel-head .hp-badge{ font-size:.72rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; border:1px solid rgba(255,255,255,.35); padding:5px 10px; border-radius:999px; white-space:nowrap; }
+      .hero-panel-list{ list-style:none; margin:0; padding:6px 22px; }
+      .hero-panel-list li{
+        display:flex; align-items:center; gap:12px; padding:13px 0;
+        border-bottom:1px solid var(--line-soft); font-size:.93rem;
+      }
+      .hero-panel-list li:last-child{ border-bottom:none; }
+      .hero-panel-list .hp-ic{ width:34px; height:34px; border-radius:6px; background:var(--blue-soft); color:var(--blue); display:grid; place-items:center; flex:none; }
+      .hero-panel-list b{ font-weight:600; }
+      .hero-panel-list small{ display:block; color:var(--muted); font-size:.79rem; line-height:1.4; }
+      .hero-panel-list .hp-price{ margin-left:auto; font-family:"IBM Plex Serif",serif; font-weight:700; color:var(--navy); white-space:nowrap; font-size:.95rem; text-align:right; }
+      .hero-panel-list .hp-price small{ font-family:"IBM Plex Sans",sans-serif; font-weight:500; }
+      .hero-panel-foot{ background:var(--panel2); padding:13px 22px; color:var(--muted); font-size:.83rem; display:flex; gap:8px; align-items:center; }
+      .hero-panel-foot svg{ color:var(--blue); flex:none; }
+      .hero-card-float{
+        position:absolute; left:-14px; bottom:-18px;
+        background:var(--panel); border:1px solid var(--line); border-radius:6px; border-left:3px solid var(--blue);
+        padding:14px 18px; display:flex; align-items:center; gap:16px;
+        box-shadow:var(--shadow);
+      }
+      @media (max-width:880px){ .hero-card-float{ left:8px; position:static; margin-top:14px; } }
+      .hero-card-float .price{ font-family:"IBM Plex Serif",serif; font-size:1.35rem; font-weight:700; color:var(--navy); }
+      .hero-card-float small{ color:var(--muted); display:block; font-size:.76rem; line-height:1.4; }
+
+      /* ---------- section scaffolding ---------- */
+      section{ padding:64px 0 8px; }
+      .sec-head{ max-width:46rem; margin-bottom:28px; }
+      .sec-kicker{ display:flex; align-items:center; gap:10px; color:var(--blue); font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin-bottom:12px; }
+      .sec-kicker::after{ content:""; flex:1; max-width:48px; height:1px; background:var(--line); }
+      .sec-head h2{ font-size:clamp(1.65rem,3.4vw,2.3rem); line-height:1.15; margin:0 0 10px; letter-spacing:-.015em; }
+      .sec-head p{ color:var(--muted); margin:0; font-size:1rem; line-height:1.7; }
+
+      /* ---------- service tabs ---------- */
+      .svc-tabs{ display:flex; gap:0; flex-wrap:wrap; margin-bottom:0; border:1px solid var(--line); border-bottom:none; border-radius:6px 6px 0 0; overflow:hidden; background:var(--panel); }
+      @media (max-width:640px){ .svc-tabs{ border-radius:6px; border-bottom:1px solid var(--line); margin-bottom:14px; } }
+      .svc-tab{
+        display:inline-flex; align-items:center; gap:9px; flex:1 1 auto; justify-content:center;
+        background:var(--panel); color:var(--muted);
+        border:none; border-right:1px solid var(--line-soft); border-bottom:2px solid transparent; border-radius:0;
+        padding:14px 14px; font:600 .88rem "IBM Plex Sans",sans-serif; cursor:pointer; white-space:nowrap;
+      }
+      .svc-tab:last-child{ border-right:none; }
+      @media (max-width:640px){ .svc-tab{ flex:1 1 46%; border-bottom:1px solid var(--line-soft); justify-content:flex-start; } }
+      .svc-tab svg{ flex:none; opacity:.85; }
+      .svc-tab:hover{ color:var(--ink); background:var(--panel2); }
+      .svc-tab[aria-selected="true"]{
+        color:var(--navy); background:var(--blue-soft); border-bottom-color:var(--blue-bright); box-shadow:inset 0 -1px 0 var(--blue-bright);
+      }
+      @media (prefers-color-scheme: dark){ .svc-tab[aria-selected="true"]{ color:#fff; } }
+      @media (prefers-color-scheme: dark){ .svc-tab[aria-selected="true"]{ background:#edf6fd; border-color:#edf6fd; color:#0a1e33; } }
+      .svc-tab .tag-price{ font-size:.74rem; font-weight:600; opacity:.8; }
+
+      .svc-panel{
+        display:none;
+        background:var(--panel);
+        border:1px solid var(--line); border-radius:0 0 6px 6px;
+        padding:32px; animation:fadein .25s ease; box-shadow:var(--shadow);
+      }
+      @media (max-width:640px){ .svc-panel{ border-radius:6px; } }
+      .svc-panel.active{ display:block; }
+      @keyframes fadein{ from{ opacity:0; transform:translateY(4px);} to{ opacity:1; transform:none;} }
+      @media (prefers-reduced-motion: reduce){ .svc-panel{ animation:none; } html{ scroll-behavior:auto; } }
+      .svc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; }
+      @media (max-width:880px){ .svc-grid{ grid-template-columns:1fr; } .svc-panel{ padding:20px; } }
+      .svc-info h3{ font-size:1.5rem; margin:0 0 8px; }
+      .svc-info .pitch{ color:var(--muted); margin:0 0 18px; }
+      .feat{ list-style:none; margin:0 0 20px; padding:0; display:grid; gap:11px; }
+      .feat li{ position:relative; padding-left:28px; color:var(--ink); font-size:.95rem; }
+      .feat svg{ position:absolute; left:0; top:4px; color:var(--blue); }
+      .price-row{
+        display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+        border-top:1px solid var(--line); padding-top:20px;
+      }
+      .price-big{ font-family:"IBM Plex Serif",serif; font-size:1.65rem; font-weight:700; color:var(--navy); line-height:1.15; }
+      .price-note{ color:var(--muted); font-size:.84rem; line-height:1.45; margin:4px 0 0; }
+      .badge{
+        display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+        padding:5px 11px; border-radius:999px; margin-bottom:14px;
+      }
+      .badge-cyan{ background:var(--blue-soft); color:var(--blue); border:1px solid var(--line); }
+      .badge-mag{ background:var(--panel2); color:var(--muted); border:1px solid var(--line); }
+      .badge-amber{ background:var(--gold-soft); color:var(--gold); border:1px solid var(--line); }
+
+      /* ---------- phone mockup (tarjeta digital) ---------- */
+      .phone{
+        width:min(300px, 86vw); margin:0 auto;
+        background:var(--panel2); border:1px solid var(--line); border-radius:24px;
+        padding:10px; box-shadow:var(--shadow);
+      }
+      .phone-screen{ background:var(--panel); border:1px solid var(--line-soft); border-radius:16px; padding:24px 16px 18px; text-align:center; }
+      .avatar{
+        width:76px; height:76px; border-radius:50%; margin:2px auto 12px;
+        background:var(--navy); display:grid; place-items:center;
+        font-family:"IBM Plex Serif",serif; font-size:1.45rem; font-weight:700; color:#fff;
+      }
+      @media (prefers-color-scheme: dark){ .avatar{ background:#edf6fd; color:#0a1e33; } }
+      .phone-screen h4{ margin:0; font-size:1.12rem; font-family:"IBM Plex Serif",serif; }
+      .phone-screen .role{ color:var(--blue); font-size:.83rem; font-weight:600; margin:3px 0 2px; }
+      .phone-screen .place{ color:var(--muted); font-size:.78rem; margin:0 0 16px; }
+      .phone-actions{ display:grid; gap:9px; }
+      .phone-actions a, .phone-actions span{
+        display:flex; align-items:center; justify-content:center; gap:8px;
+        border-radius:6px; padding:11px; font-size:.88rem; font-weight:600; text-decoration:none;
+      }
+      .pa-wa{ background:var(--green-dark); color:#fff; }
+      .pa-save{ background:var(--blue-soft); color:var(--blue); border:1px solid var(--line); }
+      .pa-web{ background:transparent; color:var(--ink); border:1px solid var(--line); }
+      .phone-qr{ margin-top:14px; display:flex; align-items:center; justify-content:center; gap:10px; color:var(--muted); font-size:.76rem; }
+      .demo-caption{ text-align:center; color:var(--faint); font-size:.82rem; margin-top:14px; }
+      .real-links{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+
+      /* ---------- galería de ejemplos reales (tarjeta) ---------- */
+      .ejemplos{ margin-top:36px; border-top:1px solid var(--line); padding-top:28px; }
+      .ejemplos-head{ max-width:42rem; margin-bottom:20px; }
+      .ejemplos-head h4{ font-family:"IBM Plex Serif",serif; font-size:1.3rem; margin:0 0 6px; font-weight:600; }
+      .ejemplos-head p{ color:var(--muted); margin:0; font-size:.95rem; line-height:1.65; }
+      .ejemplos-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; align-items:start; }
+      @media (max-width:980px){ .ejemplos-grid{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:520px){ .ejemplos-grid{ grid-template-columns:1fr; } }
+      .ejemplo{ margin:0; background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; box-shadow:var(--shadow); }
+      .ejemplo a{ display:block; }
+      .ejemplo img{ width:100%; height:auto; display:block; }
+      .ejemplo figcaption{ padding:14px 16px 16px; }
+      .ejemplo .paso{ display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); background:var(--blue-soft); border:1px solid var(--line); padding:4px 9px; border-radius:999px; margin-bottom:9px; }
+      .ejemplo b{ display:block; font-family:"IBM Plex Serif",serif; font-size:1.02rem; line-height:1.3; margin-bottom:5px; }
+      .ejemplo figcaption p{ color:var(--muted); font-size:.85rem; line-height:1.55; margin:0; }
+
+      /* ---------- browser mockup (landing) ---------- */
+      .browser{
+        border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--panel);
+        box-shadow:var(--shadow);
+      }
+      .browser-bar{ display:flex; align-items:center; gap:7px; background:var(--panel2); padding:9px 12px; border-bottom:1px solid var(--line-soft); }
+      .browser-bar i{ width:10px; height:10px; border-radius:50%; background:#c3ccd4; }
+      .browser-url{ margin-left:8px; background:var(--panel); border:1px solid var(--line-soft); color:var(--muted); font-size:.72rem; padding:4px 10px; border-radius:5px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .landing-demo{ padding:24px 20px 20px; background:var(--panel); }
+      .landing-demo .mini-tag{ color:var(--blue); font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+      .landing-demo h4{ font-family:"IBM Plex Serif",serif; font-size:1.3rem; margin:6px 0 6px; line-height:1.25; font-weight:600; }
+      .landing-demo p{ color:var(--muted); font-size:.86rem; margin:0 0 14px; }
+      .landing-demo .row{ display:flex; gap:8px; flex-wrap:wrap; }
+      .landing-demo .fake-btn{ background:var(--green-dark); color:#fff; font-weight:600; font-size:.82rem; padding:9px 14px; border-radius:6px; }
+      .landing-demo .fake-btn2{ border:1px solid var(--line); color:var(--ink); font-weight:500; font-size:.82rem; padding:9px 14px; border-radius:6px; }
+      .landing-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px; }
+      .landing-stats div{ background:var(--panel2); border:1px solid var(--line-soft); border-radius:6px; padding:9px; text-align:center; }
+      .landing-stats b{ display:block; font-family:"IBM Plex Serif",serif; color:var(--navy); font-size:1rem; }
+      .landing-stats small{ color:var(--muted); font-size:.68rem; }
+
+      /* ---------- WhatsApp chat demo ---------- */
+      .chat{
+        border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#ece5dd;
+        box-shadow:var(--shadow); max-width:380px; margin:0 auto;
+      }
+      @media (prefers-color-scheme: dark){ .chat{ background:#0b141a; } }
+      .chat-head{ background:#075e54; padding:11px 14px; display:flex; align-items:center; gap:11px; color:#fff; }
+      .chat-head .bot-av{
+        width:38px; height:38px; border-radius:50%; flex:none;
+        background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.4); display:grid; place-items:center; color:#fff;
+      }
+      .chat-head b{ font-size:.92rem; display:block; line-height:1.2; }
+      .chat-head small{ color:#bfe8d8; font-size:.72rem; }
+      .chat-body{ padding:14px 12px; display:flex; flex-direction:column; gap:8px; min-height:270px; background-color:transparent; }
+      .msg{ max-width:82%; padding:8px 11px; border-radius:8px; font-size:.86rem; line-height:1.45; animation:fadein .25s ease; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+      .msg.bot{ background:#ffffff; color:#1c2733; align-self:flex-start; border-top-left-radius:2px; }
+      .msg.user{ background:#d9fdd3; color:#1c2733; align-self:flex-end; border-top-right-radius:2px; }
+      @media (prefers-color-scheme: dark){ .msg.bot{ background:#1f2c34; color:#e7f0f2; } .msg.user{ background:#005c4b; color:#eafff5; } }
+      .msg .time{ display:block; text-align:right; font-size:.64rem; color:rgba(90,100,110,.75); margin-top:3px; }
+      .typing{ align-self:flex-start; background:#ffffff; border-radius:8px; padding:11px 14px; display:none; gap:4px; }
+      @media (prefers-color-scheme: dark){ .typing{ background:#1f2c34; } }
+      .typing.on{ display:flex; }
+      .typing i{ width:7px; height:7px; border-radius:50%; background:#8696a0; animation:blink 1s infinite; }
+      .typing i:nth-child(2){ animation-delay:.18s; } .typing i:nth-child(3){ animation-delay:.36s; }
+      @keyframes blink{ 0%,100%{ opacity:.3; } 50%{ opacity:1; } }
+      @media (prefers-reduced-motion: reduce){ .typing i{ animation:none; } .msg{ animation:none; } }
+      .chat-chips{ padding:11px 12px; background:var(--panel); border-top:1px solid var(--line); display:flex; gap:8px; flex-wrap:wrap; }
+      .q-chip{
+        background:transparent; border:1px solid var(--line); color:var(--blue);
+        border-radius:999px; padding:8px 13px; font:600 .8rem "IBM Plex Sans",sans-serif; cursor:pointer;
+      }
+      .q-chip:hover{ border-color:var(--blue); }
+      .q-chip:disabled{ opacity:.45; cursor:default; }
+
+      /* ---------- ads / software dashboards ---------- */
+      .dash{ border:1px solid var(--line); border-radius:6px; background:var(--panel); padding:20px; box-shadow:var(--shadow); }
+      .dash h5{ margin:0 0 12px; font-size:.8rem; color:var(--muted); font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+      .kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:14px; }
+      .kpis div{ background:var(--panel2); border:1px solid var(--line-soft); border-radius:6px; padding:10px; }
+      .kpis b{ display:block; font-family:"IBM Plex Serif",serif; font-size:1.08rem; color:var(--ink); }
+      .kpis small{ color:var(--muted); font-size:.68rem; }
+      .kpis .up{ color:var(--green-dark); font-size:.7rem; font-weight:700; }
+      .bar-row{ display:grid; grid-template-columns:92px 1fr 44px; align-items:center; gap:10px; font-size:.78rem; color:var(--muted); margin-bottom:9px; }
+      .bar{ height:8px; background:var(--panel2); border:1px solid var(--line-soft); border-radius:99px; overflow:hidden; }
+      .bar i{ display:block; height:100%; border-radius:99px; }
+      .table-mini{ width:100%; border-collapse:collapse; font-size:.82rem; }
+      .table-mini th{ text-align:left; color:var(--faint); font-weight:600; padding:7px 8px; border-bottom:1px solid var(--line); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; }
+      .table-mini td{ padding:8px; border-bottom:1px solid var(--line-soft); color:var(--ink); }
+      .pill{ font-size:.68rem; font-weight:700; padding:3px 8px; border-radius:99px; }
+      .pill-ok{ background:#e2f2e7; color:var(--green-dark); }
+      .pill-warn{ background:var(--amber-soft); color:var(--amber); }
+      .pill-info{ background:var(--blue-soft); color:var(--blue); }
+      @media (prefers-color-scheme: dark){ .pill-ok{ background:#0f2f28; } }
+
+      /* ---------- quote builder ---------- */
+      .quote{
+        background:var(--grad) top / 100% 3px no-repeat, var(--panel);
+        border:1px solid var(--line); border-radius:6px; padding:32px;
+        display:grid; grid-template-columns:1.2fr .8fr; gap:32px; box-shadow:var(--shadow);
+      }
+      @media (max-width:880px){ .quote{ grid-template-columns:1fr; padding:20px; } }
+      .q-opts{ display:grid; gap:10px; }
+      .q-opt{
+        display:flex; align-items:center; gap:13px; text-align:left; width:100%;
+        background:var(--panel); border:1px solid var(--line); border-radius:4px;
+        padding:15px 16px; cursor:pointer; color:var(--ink); font:inherit;
+      }
+      .q-opt:hover{ border-color:var(--navy); }
+      .q-opt .q-ic{ width:40px; height:40px; border-radius:6px; background:var(--blue-soft); color:var(--blue); display:grid; place-items:center; flex:none; }
+      .q-opt b{ display:block; font-size:.96rem; }
+      .q-opt small{ color:var(--muted); font-size:.8rem; }
+      .q-opt .q-price{ margin-left:auto; text-align:right; font-family:"IBM Plex Serif",serif; font-weight:700; color:var(--navy); white-space:nowrap; font-size:.95rem; }
+      .q-opt .q-price small{ display:block; font-family:"IBM Plex Sans",sans-serif; font-weight:500; }
+      .q-opt[aria-pressed="true"]{ border-color:var(--navy); background:var(--blue-soft); box-shadow:inset 0 0 0 1px var(--navy); }
+      .q-opt .check{
+        width:22px; height:22px; border-radius:5px; border:1.5px solid var(--line); flex:none;
+        display:grid; place-items:center; color:transparent; background:var(--panel);
+      }
+      .q-opt[aria-pressed="true"] .check{ background:var(--navy); border-color:var(--navy); color:#fff; }
+      @media (prefers-color-scheme: dark){ .q-opt[aria-pressed="true"] .check{ background:#edf6fd; border-color:#edf6fd; color:#0a1e33; } }
+      .q-summary{ background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:22px; align-self:start; position:sticky; top:96px; }
+      @media (max-width:880px){ .q-summary{ position:static; } }
+      .q-summary h3{ margin:0 0 12px; font-size:1.08rem; }
+      .q-lines{ list-style:none; margin:0 0 14px; padding:0; display:grid; gap:8px; font-size:.9rem; }
+      .q-lines li{ display:flex; justify-content:space-between; gap:12px; color:var(--ink); }
+      .q-lines li span:last-child{ color:var(--navy); font-weight:700; white-space:nowrap; }
+      .q-empty{ color:var(--faint); font-size:.9rem; }
+      .q-total{ border-top:1px solid var(--line); padding-top:12px; display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; }
+      .q-total b{ font-family:"IBM Plex Serif",serif; font-size:1.4rem; color:var(--navy); }
+      .q-monthly{ color:var(--muted); font-size:.84rem; margin:0 0 16px; }
+      .q-summary .btn{ width:100%; }
+      .q-fine{ color:var(--faint); font-size:.76rem; margin:10px 0 0; text-align:center; }
+
+      /* ---------- steps / faq / cta ---------- */
+      .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--panel); }
+      @media (max-width:880px){ .steps{ grid-template-columns:1fr; } }
+      .step{ background:var(--panel); border-right:1px solid var(--line-soft); padding:28px 24px; }
+      .step:last-child{ border-right:none; }
+      @media (max-width:880px){ .step{ border-right:none; border-bottom:1px solid var(--line-soft); } .step:last-child{ border-bottom:none; } }
+      .step .num{ font-family:"IBM Plex Serif",serif; font-size:.82rem; font-weight:700; color:var(--blue); letter-spacing:.14em; line-height:1; display:flex; align-items:center; gap:10px; }
+      .step .num::after{ content:""; flex:1; height:1px; background:var(--line-soft); }
+      .step h3{ margin:14px 0 6px; font-size:1.08rem; }
+      .step p{ color:var(--muted); font-size:.92rem; line-height:1.65; margin:0; }
+      .faq{ display:grid; gap:0; max-width:820px; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--panel); }
+      .faq details{ background:var(--panel); border-bottom:1px solid var(--line-soft); padding:4px 22px; }
+      .faq details:last-child{ border-bottom:none; }
+      .faq summary{ cursor:pointer; font-weight:600; padding:12px 0; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+      .faq summary::-webkit-details-marker{ display:none; }
+      .faq summary::after{ content:"+"; color:var(--blue); font-size:1.3rem; font-weight:400; }
+      .faq details[open ] summary::after{ content:"–"; }
+      .faq p{ color:var(--muted); margin:0 0 14px; font-size:.93rem; }
+      .cta-band{
+        margin:64px 0 0; border-radius:6px;
+        background:var(--navy); color:#fff;
+        padding:48px 32px; text-align:center; border-top:3px solid var(--brand-green);
+      }
+      @media (prefers-color-scheme: dark){ .cta-band{ background:#050f1a; border:1px solid var(--line); } }
+      .cta-band h2{ margin:0 0 8px; font-size:clamp(1.5rem,3.6vw,2.15rem); color:#fff; }
+      .cta-band p{ color:rgba(255,255,255,.78); margin:0 auto 22px; max-width:36rem; }
+      .cta-band .btn-wa{ background:#25d366; color:#05301a; }
+      .cta-band .btn-wa:hover{ background:#1ec95e; color:#05301a; }
+      footer{ padding:0 0 44px; color:var(--faint); font-size:.84rem; background:var(--bg2); border-top:1px solid var(--line); margin-top:64px; }
+      .foot-in{ display:flex; gap:20px; flex-wrap:wrap; justify-content:space-between; padding-top:28px; }
+      .foot-in a{ color:var(--muted); }
+      .foot-brand b{ font-family:"IBM Plex Serif",serif; color:var(--ink); font-size:1rem; }
+      .foot-brand small{ display:block; margin-top:3px; max-width:22rem; line-height:1.55; }
+      .foot-col b{ display:block; color:var(--ink); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; }
+      .foot-col a{ display:block; text-decoration:none; margin-bottom:5px; }
+      .foot-col a:hover{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+      .foot-bottom{ border-top:1px solid var(--line-soft); margin-top:24px; padding-top:16px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:.78rem; }
+    </style>
+  </head>
+  <body>
+    <div class="utility">
+      <div class="wrap utility-in">
+        <span>Chihuahua, México &nbsp;·&nbsp; Soluciones digitales para negocios locales</span>
+        <span>Atención por WhatsApp: <a href="https://wa.me/526143043606" target="_blank" rel="noopener">614 304 3606</a></span>
+      </div>
+    </div>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#top" aria-label="614 Labs — Soluciones Digitales">
+          <img class="brand-logo" src="assets/logo-614-labs.jpg" alt="614 Labs — Soluciones Digitales" width="1420" height="430" />
+        </a>
+        <nav class="topnav" aria-label="Secciones">
+          <a href="#servicios">Servicios</a>
+          <a href="#cotizador">Cotizador</a>
+          <a href="#faq">Preguntas</a>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/526143043606?text=Hola%20614%20Labs%2C%20busco%20una%20herramienta%20digital%20para%20mi%20negocio." target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2.1 2.8 2.7.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+            WhatsApp
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap">
+          <figure class="hero-logo-banner" style="margin-top:0;">
+            <img src="assets/logo-614-labs-hero.jpg" alt="614 Labs — Soluciones Digitales" width="2048" height="620" />
+          </figure>
+        </div>
+        <div class="wrap hero-grid">
+          <div>
+            <span class="hero-eyebrow">Catálogo de servicios · Chihuahua</span>
+            <h1>Soluciones digitales profesionales para tu negocio</h1>
+            <p class="lead">¿Buscas una herramienta digital para tu negocio? Estás en el lugar correcto. En 614 Labs desarrollamos tarjetas digitales, páginas orientadas a ventas, un CRM con inteligencia artificial que atiende tu WhatsApp y software a la medida — con ejemplos reales que puedes revisar aquí mismo, antes de decidir.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#servicios">Ver servicios y ejemplos</a>
+              <a class="btn btn-ghost" href="#cotizador">Armar mi cotización</a>
+            </div>
+            <div class="hero-points">
+              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Demo gratis de 14 días en el CRM</span>
+              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Tarjeta digital con entrega inmediata</span>
+              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Sin rentas escondidas</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-panel" aria-label="Resumen de servicios de 614 Labs">
+              <div class="hero-panel-head">
+                <span><b>614 Labs</b><small>Catálogo de servicios · Chihuahua</small></span>
+                <span class="hp-badge">Servicios</span>
+              </div>
+              <ul class="hero-panel-list">
+                <li>
+                  <span class="hp-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+                  <span><b>Tarjetas digitales</b><small>Con página de envío y código QR</small></span>
+                  <span class="hp-price">$499<small>pago único</small></span>
+                </li>
+                <li>
+                  <span class="hp-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M12 7V4M8 4h8"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9.5 17h5"/></svg></span>
+                  <span><b>CRM con IA por WhatsApp</b><small>Atención y agenda automáticas, 24/7</small></span>
+                  <span class="hp-price">Demo<small>14 días gratis</small></span>
+                </li>
+                <li>
+                  <span class="hp-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg></span>
+                  <span><b>Landing pages</b><small>Páginas diseñadas para vender</small></span>
+                  <span class="hp-price">Cotizar<small>sin costo</small></span>
+                </li>
+                <li>
+                  <span class="hp-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7-4 16-6-4-3 3v-5L3 11Z"/><path d="M11 13.5 21 4"/></svg></span>
+                  <span><b>Meta Ads</b><small>Publicidad en Facebook e Instagram</small></span>
+                  <span class="hp-price">Cotizar<small>sin costo</small></span>
+                </li>
+                <li>
+                  <span class="hp-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg></span>
+                  <span><b>Software empresarial</b><small>Sistemas a la medida de tu operación</small></span>
+                  <span class="hp-price">Cotizar<small>sin costo</small></span>
+                </li>
+              </ul>
+              <div class="hero-panel-foot">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Atención personalizada por WhatsApp, con cotización el mismo día.
+              </div>
+            </div>
+            <div class="hero-card-float">
+              <div>
+                <span class="price">$499</span>
+                <small>Tarjeta de presentación digital<br />pago único · entrega inmediata</small>
+              </div>
+              <a class="btn btn-primary btn-sm" href="#servicios" data-goto-svc="tarjeta">Ver ejemplo</a>
+            </div>
+          </div>
+        </div>
+        <div class="wrap">
+          <div class="hero-stats" aria-label="Datos clave de 614 Labs">
+            <div><b>5 servicios</b><small>Tarjetas, landing pages, CRM con IA, Meta Ads y software</small></div>
+            <div><b>$499</b><small>Tarjeta digital · pago único, sin mensualidades</small></div>
+            <div><b>14 días gratis</b><small>Demo del CRM con IA, con los datos de tu negocio</small></div>
+            <div><b>El mismo día</b><small>Cotización y respuesta por WhatsApp</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICIOS -->
+      <section id="servicios">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-kicker">01 — Servicios</span>
+            <h2>Lo que hacemos, con ejemplos reales</h2>
+            <p>Selecciona cada servicio y revisa cómo se ve el producto terminado. Esto es lo que recibe tu negocio.</p>
+          </div>
+
+          <div class="svc-tabs" role="tablist" aria-label="Servicios de 614 Labs">
+            <button class="svc-tab" role="tab" id="tab-tarjeta" aria-selected="true" aria-controls="panel-tarjeta" data-svc="tarjeta">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              Tarjetas digitales <span class="tag-price">$499</span>
+            </button>
+            <button class="svc-tab" role="tab" id="tab-landing" aria-selected="false" aria-controls="panel-landing" data-svc="landing">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>
+              Landing pages
+            </button>
+            <button class="svc-tab" role="tab" id="tab-crm" aria-selected="false" aria-controls="panel-crm" data-svc="crm">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M12 7V4M8 4h8"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9.5 17h5"/></svg>
+              CRM con IA <span class="tag-price">Demo gratis</span>
+            </button>
+            <button class="svc-tab" role="tab" id="tab-ads" aria-selected="false" aria-controls="panel-ads" data-svc="ads">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7-4 16-6-4-3 3v-5L3 11Z"/><path d="M11 13.5 21 4"/></svg>
+              Meta Ads
+            </button>
+            <button class="svc-tab" role="tab" id="tab-software" aria-selected="false" aria-controls="panel-software" data-svc="software">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg>
+              Software empresarial
+            </button>
+          </div>
+
+          <!-- TARJETA -->
+          <article class="svc-panel active" id="panel-tarjeta" role="tabpanel" aria-labelledby="tab-tarjeta">
+            <div class="svc-grid">
+              <div class="svc-info">
+                <span class="badge badge-cyan">Pago único · Entrega inmediata</span>
+                <h3>Tarjeta de presentación digital</h3>
+                <p class="pitch">¿Todavía repartes tarjetas de papel que se pierden? Tu tarjeta digital vive en un link: el cliente te guarda en sus contactos y te escribe a WhatsApp en un clic, sin teclear tu número.</p>
+                <ul class="feat">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Tu foto, nombre, puesto y negocio, con tu imagen profesional</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Botón directo a tu WhatsApp y botón para guardar tu contacto</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Tus redes sociales y tu ubicación en un solo lugar</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Código QR para compartirla en persona, en tu local o en tu auto</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Se entrega con tu propia <strong>página de envío</strong>: un link listo para mandar por WhatsApp con tu mensaje de presentación ya armado</li>
+                </ul>
+                <div class="price-row">
+                  <div>
+                    <span class="price-big">$499</span>
+                    <p class="price-note">Pago único · Sin mensualidades<br />Entrega inmediata</p>
+                  </div>
+                  <a class="btn btn-wa" href="https://wa.me/526143043606?text=Hola%20614%20Labs%2C%20quiero%20mi%20tarjeta%20de%20presentaci%C3%B3n%20digital%20de%20%24499." target="_blank" rel="noopener">Quiero la mía</a>
+                </div>
+              </div>
+              <div>
+                <div class="phone" aria-label="Ejemplo de tarjeta digital">
+                  <div class="phone-screen">
+                    <div class="avatar" aria-hidden="true">AO</div>
+                    <h4>Alonso Olivera</h4>
+                    <p class="role">Asesor Profesional de Ventas</p>
+                    <p class="place">Autotokio Nissan · Chihuahua</p>
+                    <div class="phone-actions">
+                      <a class="pa-wa" href="https://614labs.cuulabs.workers.dev/alonsootokio/" target="_blank" rel="noopener">WhatsApp directo</a>
+                      <span class="pa-save">Guardar contacto</span>
+                      <span class="pa-web">Ver catálogo y redes</span>
+                    </div>
+                    <div class="phone-qr">
+                      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
+                      QR incluido para compartir en persona
+                    </div>
+                  </div>
+                </div>
+                <p class="demo-caption">Ejemplo real, en vivo: la tarjeta de Alonso Olivera (Autotokio Nissan).</p>
+                <div class="real-links">
+                  <a class="btn btn-ghost btn-sm" href="https://614labs.cuulabs.workers.dev/alonsootokio/" target="_blank" rel="noopener">Abrir la tarjeta real</a>
+                  <a class="btn btn-ghost btn-sm" href="https://614labs.cuulabs.workers.dev/alonsootokio/envio" target="_blank" rel="noopener">Ver su página de envío</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="ejemplos">
+              <div class="ejemplos-head">
+                <h4>Ejemplos reales, ya entregados</h4>
+                <p>Estas no son maquetas: son tarjetas que ya están trabajando. Mira el recorrido completo, de cómo se ve la tarjeta a cómo le llega a tu cliente por WhatsApp. Toca cualquier imagen para verla en grande.</p>
+              </div>
+              <div class="ejemplos-grid">
+                <figure class="ejemplo">
+                  <a href="assets/ejemplo-tarjeta-jesus-guzman.jpg" target="_blank" rel="noopener">
+                    <img src="assets/ejemplo-tarjeta-jesus-guzman.jpg" alt="Tarjeta digital de Jesús Guzmán, Asesor Profesional de Ventas en Autotokio Nissan, con su foto, botones de WhatsApp, llamada y guardar contacto" width="1040" height="2272" loading="lazy" />
+                  </a>
+                  <figcaption>
+                    <span class="paso">Paso 1 · Tu tarjeta</span>
+                    <b>Así se ve tu tarjeta</b>
+                    <p>Tu foto, tu negocio y todos tus botones de contacto en un clic. Ejemplo real: Jesús Guzmán, Asesor Profesional de Ventas en Autotokio Nissan.</p>
+                  </figcaption>
+                </figure>
+                <figure class="ejemplo">
+                  <a href="assets/ejemplo-tarjeta-laura-flores.jpg" target="_blank" rel="noopener">
+                    <img src="assets/ejemplo-tarjeta-laura-flores.jpg" alt="Tarjeta digital de Laura Flores, Asesora Profesional de Ventas en Autotokio Nissan, con diseño oscuro, botón de WhatsApp y contacto directo" width="1040" height="2272" loading="lazy" />
+                  </a>
+                  <figcaption>
+                    <span class="paso">Paso 1 · Tu tarjeta</span>
+                    <b>Tu estilo, tu imagen</b>
+                    <p>Cada tarjeta se adapta a ti: otro diseño, los mismos botones que venden. Ejemplo real: Laura Flores, Asesora Profesional de Ventas en Autotokio Nissan.</p>
+                  </figcaption>
+                </figure>
+                <figure class="ejemplo">
+                  <a href="assets/ejemplo-envio-whatsapp.jpg" target="_blank" rel="noopener">
+                    <img src="assets/ejemplo-envio-whatsapp.jpg" alt="Página de envío por WhatsApp: se escribe el número del cliente y se genera el mensaje de presentación con el link de la tarjeta digital" width="1040" height="2272" loading="lazy" />
+                  </a>
+                  <figcaption>
+                    <span class="paso">Paso 2 · El envío</span>
+                    <b>Así la envías por WhatsApp</b>
+                    <p>Tu página de envío arma sola el mensaje con tu presentación y tu link. Solo pones el número del cliente y queda listo para mandar.</p>
+                  </figcaption>
+                </figure>
+                <figure class="ejemplo">
+                  <a href="assets/ejemplo-mensaje-whatsapp.jpg" target="_blank" rel="noopener">
+                    <img src="assets/ejemplo-mensaje-whatsapp.jpg" alt="Mensaje de WhatsApp ya recibido por el cliente, con la vista previa y el link de la tarjeta digital de Alonso Olivera" width="1040" height="2272" loading="lazy" />
+                  </a>
+                  <figcaption>
+                    <span class="paso">Paso 3 · El cliente</span>
+                    <b>Así la recibe tu cliente</b>
+                    <p>El mensaje llega con vista previa y tu link. Tu cliente abre tu tarjeta en un toque y te contacta cuando quiera, sin buscar tu número.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- LANDING -->
+          <article class="svc-panel" id="panel-landing" role="tabpanel" aria-labelledby="tab-landing">
+            <div class="svc-grid">
+              <div class="svc-info">
+                <span class="badge badge-mag">Para vender, no solo para estar en internet</span>
+                <h3>Landing pages que convierten</h3>
+                <p class="pitch">Una página de una sola pantalla, hecha para una sola cosa: que el visitante te escriba, te llame o te compre. Ideal para promocionar un servicio, un producto o una campaña.</p>
+                <ul class="feat">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Mensaje claro en los primeros 3 segundos: qué vendes y por qué tú</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Botón de WhatsApp siempre visible, pensado para celular</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Carga rápida y diseño que se adapta a cualquier pantalla</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Lista para conectarla con tus anuncios de Facebook e Instagram</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Con tu dominio propio si ya lo tienes, o te ayudamos a conseguirlo</li>
+                </ul>
+                <div class="price-row">
+                  <div>
+                    <span class="price-big">Cotización sin costo</span>
+                    <p class="price-note">El precio depende de qué tan completa la necesitas.<br />Cuéntanos tu idea y te la cotizamos el mismo día.</p>
+                  </div>
+                  <a class="btn btn-wa" href="https://wa.me/526143043606?text=Hola%20614%20Labs%2C%20quiero%20cotizar%20una%20landing%20page%20para%20mi%20negocio." target="_blank" rel="noopener">Cotizar la mía</a>
+                </div>
+              </div>
+              <div>
+                <div class="browser" aria-label="Ejemplo de landing page">
+                  <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">tunegocio.mx/promocion</span></div>
+                  <div class="landing-demo">
+                    <span class="mini-tag">Ejemplo · Estética</span>
+                    <h4>Renueva tu look esta semana — 20% en tu primera visita</h4>
+                    <p>Corte, color y peinado con especialistas. Agenda en menos de un minuto por WhatsApp.</p>
+                    <div class="row">
+                      <span class="fake-btn">Agendar por WhatsApp</span>
+                      <span class="fake-btn2">Ver servicios</span>
+                    </div>
+                    <div class="landing-stats">
+                      <div><b>+120</b><small>citas al mes</small></div>
+                      <div><b>4.9</b><small>calificación</small></div>
+                      <div><b>1 min</b><small>para agendar</small></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="demo-caption">Maqueta de ejemplo: así se vería la página de una estética local.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- CRM -->
+          <article class="svc-panel" id="panel-crm" role="tabpanel" aria-labelledby="tab-crm">
+            <div class="svc-grid">
+              <div class="svc-info">
+                <span class="badge badge-cyan">Producto estrella · Prueba 14 días gratis</span>
+                <h3>CRM con IA por WhatsApp</h3>
+                <p class="pitch">Una recepcionista con inteligencia artificial que contesta tu WhatsApp como si fueras tú: responde precios, agenda citas y manda recordatorios. Funciona 24/7, también cuando estás ocupado, dormido o con otro cliente.</p>
+                <ul class="feat">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Contesta al instante, a cualquier hora: ningún mensaje queda sin respuesta</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Agenda citas en tu calendario y envía recordatorios automáticos</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Cotiza con tus precios y tus servicios, entrenada con tu negocio</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Guarda cada cliente y cada conversación en tu CRM, ordenado y buscable</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Ideal para estéticas, consultorios, talleres y negocios con agenda</li>
+                </ul>
+                <div class="price-row">
+                  <div>
+                    <span class="price-big">$5,000 <span style="font-size:1rem; color:var(--muted); font-family:'IBM Plex Sans',sans-serif; font-weight:500;">setup</span> + $990<span style="font-size:1rem; color:var(--muted); font-family:'IBM Plex Sans',sans-serif; font-weight:500;">/mes</span></span>
+                    <p class="price-note">Primero lo pruebas: <strong style="color:var(--ink);">14 días de demo gratis</strong>,<br />con los datos de tu negocio.</p>
+                  </div>
+                  <a class="btn btn-wa" href="https://wa.me/526143043606?text=Hola%20614%20Labs%2C%20quiero%20la%20demo%20gratis%20de%2014%20d%C3%ADas%20del%20CRM%20con%20IA%20por%20WhatsApp." target="_blank" rel="noopener">Pedir mi demo gratis</a>
+                </div>
+              </div>
+              <div>
+                <div class="chat" aria-label="Demo interactiva del asistente de WhatsApp">
+                  <div class="chat-head">
+                    <span class="bot-av">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M12 7V4M8 4h8"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9.5 17h5"/></svg>
+                    </span>
+                    <span><b>Asistente IA · Estética (demo)</b><small>en línea · contesta al instante</small></span>
+                  </div>
+                  <div class="chat-body" id="chatBody">
+                    <div class="msg bot">¡Hola! Bienvenido a la estética. Soy el asistente virtual, te ayudo con precios, horarios y citas. ¿En qué te ayudo?<span class="time">ahora</span></div>
+                    <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="chat-chips" id="chatChips">
+                    <button class="q-chip" data-q="precio">¿Cuánto cuesta el corte de dama?</button>
+                    <button class="q-chip" data-q="cita">Quiero agendar una cita</button>
+                    <button class="q-chip" data-q="horario">¿Qué horarios tienen?</button>
+                  </div>
+                </div>
+                <p class="demo-caption">Pruébalo: toca una pregunta y mira cómo contesta la IA, igual que con tus clientes.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ADS -->
+          <article class="svc-panel" id="panel-ads" role="tabpanel" aria-labelledby="tab-ads">
+            <div class="svc-grid">
+              <div class="svc-info">
+                <span class="badge badge-mag">Facebook + Instagram</span>
+                <h3>Configuración de Meta Ads</h3>
+                <p class="pitch">Tus anuncios en Facebook e Instagram bien configurados desde el día uno: cuenta publicitaria, píxel, públicos y campañas apuntando a la gente de tu zona que sí puede comprarte.</p>
+                <ul class="feat">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Alta y orden de tu cuenta publicitaria y tu portafolio de negocio</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Segmentación por zona, edad e intereses: tu anuncio solo lo ve quien te importa</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Campañas que mandan directo a tu WhatsApp o a tu landing page</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Píxel y medición: sabes exactamente qué anuncio te trae clientes</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Te enseñamos a leer tus resultados, sin tecnicismos</li>
+                </ul>
+                <div class="price-row">
+                  <div>
+                    <span class="price-big">Cotización sin costo</span>
+                    <p class="price-note">La configuración se cotiza según tu negocio.<br />La inversión en anuncios la decides tú, desde tu presupuesto.</p>
+                  </div>
+                  <a class="btn btn-wa" href="https://wa.me/526143043606?text=Hola%20614%20Labs%2C%20quiero%20cotizar%20la%20configuraci%C3%B3n%20de%20Meta%20Ads%20para%20mi%20negocio." target="_blank" rel="noopener">Cotizar mi campaña</a>
+                </div>
+              </div>
+              <div>
+                <div class="dash" aria-label="Panel de ejemplo de Meta Ads">
+                  <h5>Panel de campaña · Vista de ejemplo</h5>
+                  <div class="kpis">
+                    <div><b>18,240</b><small>personas alcanzadas</small> <span class="up">+32%</span></div>
+                    <div><b>486</b><small>conversaciones iniciadas</small> <span class="up">+18%</span></div>
+                    <div><b>$6.10</b><small>costo por conversación</small> <span class="up">mejorando</span></div>
+                  </div>
+                  <div class="bar-row"><span>WhatsApp</span><span class="bar"><i style="width:86%; background:#34d97b;"></i></span><span>86%</span></div>
+                  <div class="bar-row"><span>Landing page</span><span class="bar"><i style="width:57%; background:#0096ff;"></i></span><span>57%</span></div>
+                  <div class="bar-row"><span>Perfil IG</span><span class="bar"><i style="width:34%; background:#00c2ff;"></i></span><span>34%</span></div>
+                  <p style="color:var(--faint); font-size:.76rem; margin:10px 0 0;">Panel ilustrativo de cómo se presentan tus resultados: alcance, conversaciones y costo por cliente potencial.</p>
+                </div>
+                <p class="demo-caption">Así de claro ves en qué se va cada peso de tu publicidad.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- SOFTWARE -->
+          <article class="svc-panel" id="panel-software" role="tabpanel" aria-labelledby="tab-software">
+            <div class="svc-grid">
+              <div class="svc-info">
+                <span class="badge badge-amber">A la medida de tu operación</span>
+                <h3>Software empresarial</h3>
+                <p class="pitch">Si tu negocio se maneja con libretas, Excel o mensajes sueltos, lo convertimos en un sistema: inventario, pedidos, clientes, citas o lo que tu operación necesite, en una sola pantalla.</p>
+                <ul class="feat">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Sistema hecho para tu proceso, no una plantilla genérica</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Funciona en celular y computadora, sin instalar nada complicado</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Reportes claros: qué se vendió, qué falta y quién debe qué</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Se puede conectar con tu WhatsApp y tu CRM con IA</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Capacitación incluida para ti y tu equipo</li>
+                </ul>
+                <div class="price-row">
+                  <div>
+                    <span class="price-big">Cotización sin costo</span>
+                    <p class="price-note">Platícanos qué proceso te quita tiempo<br />y te proponemos la solución con precio cerrado.</p>
+                  </div>
+                  <a class="btn btn-wa" href="https://wa.me/526143043606?text=Hola%20614%20Labs%2C%20quiero%20cotizar%20un%20software%20a%20la%20medida%20para%20mi%20negocio." target="_blank" rel="noopener">Platicar mi proyecto</a>
+                </div>
+              </div>
+              <div>
+                <div class="dash" aria-label="Panel de ejemplo de software empresarial">
+                  <h5>Panel de operación · Vista de ejemplo</h5>
+                  <div class="kpis">
+                    <div><b>132</b><small>pedidos del mes</small></div>
+                    <div><b>9</b><small>citas hoy</small></div>
+                    <div><b>3</b><small>productos por agotarse</small></div>
+                  </div>
+                  <table class="table-mini">
+                    <thead><tr><th>Cliente</th><th>Pedido</th><th>Estado</th></tr></thead>
+                    <tbody>
+                      <tr><td>Cliente A</td><td>Pedido #1042</td><td><span class="pill pill-ok">Entregado</span></td></tr>
+                      <tr><td>Cliente B</td><td>Pedido #1043</td><td><span class="pill pill-info">En proceso</span></td></tr>
+                      <tr><td>Cliente C</td><td>Cita 4:00 pm</td><td><span class="pill pill-warn">Por confirmar</span></td></tr>
+                    </tbody>
+                  </table>
+                  <p style="color:var(--faint); font-size:.76rem; margin:10px 0 0;">Panel ilustrativo: tu operación completa en una pantalla, en tiempo real.</p>
+                </div>
+                <p class="demo-caption">Adiós libretas: todo tu negocio, ordenado y a la mano.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- COTIZADOR -->
+      <section id="cotizador">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-kicker">02 — Cotizador</span>
+            <h2>Arma tu paquete</h2>
+            <p>Selecciona lo que tu negocio necesita y envíanoslo por WhatsApp. Te confirmamos precio y tiempos de entrega hoy mismo.</p>
+          </div>
+          <div class="quote">
+            <div class="q-opts" id="qOpts">
+              <button class="q-opt" data-key="tarjeta" data-name="Tarjeta de presentación digital" data-price="499" data-once="1" aria-pressed="false">
+                <span class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span class="q-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+                <span><b>Tarjeta de presentación digital</b><small>Con página de envío y QR · entrega inmediata</small></span>
+                <span class="q-price">$499<small>pago único</small></span>
+              </button>
+              <button class="q-opt" data-key="crm" data-name="CRM con IA por WhatsApp" data-price="5000" data-monthly="990" aria-pressed="false">
+                <span class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span class="q-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M12 7V4M8 4h8"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9.5 17h5"/></svg></span>
+                <span><b>CRM con IA por WhatsApp</b><small>Recepcionista 24/7 · demo gratis de 14 días</small></span>
+                <span class="q-price">$5,000<small>setup + $990/mes</small></span>
+              </button>
+              <button class="q-opt" data-key="landing" data-name="Landing page" data-price="0" aria-pressed="false">
+                <span class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span class="q-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg></span>
+                <span><b>Landing page</b><small>Una página hecha para vender</small></span>
+                <span class="q-price">Cotizar<small>sin costo</small></span>
+              </button>
+              <button class="q-opt" data-key="ads" data-name="Configuración de Meta Ads" data-price="0" aria-pressed="false">
+                <span class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span class="q-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7-4 16-6-4-3 3v-5L3 11Z"/><path d="M11 13.5 21 4"/></svg></span>
+                <span><b>Configuración de Meta Ads</b><small>Facebook e Instagram bien configurados</small></span>
+                <span class="q-price">Cotizar<small>sin costo</small></span>
+              </button>
+              <button class="q-opt" data-key="software" data-name="Software empresarial a la medida" data-price="0" aria-pressed="false">
+                <span class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span class="q-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg></span>
+                <span><b>Software empresarial</b><small>Sistema a la medida de tu operación</small></span>
+                <span class="q-price">Cotizar<small>sin costo</small></span>
+              </button>
+            </div>
+            <aside class="q-summary" aria-live="polite">
+              <h3>Tu paquete</h3>
+              <p class="q-empty" id="qEmpty">Todavía no eliges nada. Toca un servicio de la lista y aquí ves tu total.</p>
+              <ul class="q-lines" id="qLines"></ul>
+              <div class="q-total" id="qTotalRow" hidden>
+                <span>Total inicial</span><b id="qTotal">$0</b>
+              </div>
+              <p class="q-monthly" id="qMonthly" hidden></p>
+              <a class="btn btn-wa" id="qSend" href="https://wa.me/526143043606?text=Hola%20614%20Labs%2C%20quiero%20informaci%C3%B3n%20de%20sus%20servicios." target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2.1 2.8 2.7.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+                Pedir por WhatsApp
+              </a>
+              <p class="q-fine">Sin compromiso. Te confirmamos precio final y tiempos por WhatsApp.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESO -->
+      <section id="proceso">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-kicker">03 — Proceso</span>
+            <h2>Así de fácil es empezar</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="num">01</span>
+              <h3>Platicamos por WhatsApp</h3>
+              <p>Nos cuentas qué necesita tu negocio y te recomendamos solo lo que sí te sirve. Sin compromiso y sin tecnicismos.</p>
+            </div>
+            <div class="step">
+              <span class="num">02</span>
+              <h3>Ves el ejemplo antes de pagar</h3>
+              <p>Te mostramos cómo quedaría lo tuyo: la demo del CRM dura 14 días gratis y la tarjeta digital se entrega de inmediato.</p>
+            </div>
+            <div class="step">
+              <span class="num">03</span>
+              <h3>Tu negocio empieza a vender solo</h3>
+              <p>Tu tarjeta se comparte, tu página convierte y tu WhatsApp contesta 24/7. Tú solo atiendes a los clientes que llegan.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-kicker">04 — Preguntas frecuentes</span>
+            <h2>Preguntas frecuentes</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>¿La tarjeta digital es pago único o mensualidad?</summary>
+              <p>Pago único de $499. Incluye tu tarjeta con link personalizado, código QR y tu página de envío lista para mandar por WhatsApp. Se entrega de inmediato.</p>
+            </details>
+            <details>
+              <summary>¿Cómo funciona la demo gratis del CRM con IA?</summary>
+              <p>Armamos el asistente con los datos de tu negocio (servicios, precios y horarios) y lo pruebas 14 días sin costo. Si te convence, el setup es de $5,000 y la mensualidad de $990.</p>
+            </details>
+            <details>
+              <summary>¿Necesito ya tener página de Facebook o dominio?</summary>
+              <p>No. Si no tienes, te ayudamos a crearlos y configurarlos como parte del arranque. Y si ya los tienes, trabajamos sobre lo tuyo.</p>
+            </details>
+            <details>
+              <summary>¿Atienden fuera de Chihuahua?</summary>
+              <p>Somos de Chihuahua y todo se trabaja por WhatsApp y videollamada, así que podemos atender tu negocio estés donde estés.</p>
+            </details>
+            <details>
+              <summary>¿Qué necesito para empezar?</summary>
+              <p>Solo escribirnos por WhatsApp y contarnos qué vendes. De los datos, el diseño y la configuración nos encargamos nosotros.</p>
+            </details>
+          </div>
+
+          <div class="cta-band">
+            <h2>¿Buscas una herramienta digital para tu negocio?</h2>
+            <p>Estás en el lugar correcto. Escríbenos y te ayudamos a implementar la mejor solución para tu negocio: CRM con IA, tarjetas digitales, landing pages, Meta Ads y más.</p>
+            <a class="btn btn-wa" href="https://wa.me/526143043606?text=Hola%20614%20Labs%2C%20busco%20una%20herramienta%20digital%20para%20mi%20negocio." target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2.1 2.8 2.7.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+              Escríbenos por WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-in">
+          <div class="foot-brand">
+            <b>614 Labs</b>
+            <small>Tecnología para negocios locales. Tarjetas digitales, landing pages, CRM con IA, Meta Ads y software empresarial.</small>
+          </div>
+          <div class="foot-col">
+            <b>Servicios</b>
+            <a href="#servicios">Tarjetas digitales</a>
+            <a href="#servicios">CRM con IA por WhatsApp</a>
+            <a href="#servicios">Landing pages y Meta Ads</a>
+          </div>
+          <div class="foot-col">
+            <b>Contacto</b>
+            <a href="https://wa.me/526143043606" target="_blank" rel="noopener">WhatsApp: 614 304 3606</a>
+            <a href="#cotizador">Solicitar cotización</a>
+            <a href="#faq">Preguntas frecuentes</a>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>614 Labs · Chihuahua, México</span>
+          <span>Atención personalizada por WhatsApp</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* ---------- Service tabs ---------- */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.svc-tab'));
+      function activateSvc(key, focusTab){
+        tabs.forEach(function(t){
+          var on = t.getAttribute('data-svc') === key;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById('panel-' + t.getAttribute('data-svc')).classList.toggle('active', on);
+          if (on && focusTab) t.focus();
+        });
+      }
+      tabs.forEach(function(t, i){
+        t.addEventListener('click', function(){ activateSvc(t.getAttribute('data-svc'), false); });
+        t.addEventListener('keydown', function(e){
+          var j = null;
+          if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+          if (j !== null){ e.preventDefault(); activateSvc(tabs[j].getAttribute('data-svc'), true); }
+        });
+      });
+      document.querySelectorAll('[data-goto-svc]').forEach(function(el){
+        el.addEventListener('click', function(){ activateSvc(el.getAttribute('data-goto-svc'), false); });
+      });
+
+      /* ---------- WhatsApp IA chat demo ---------- */
+      var chatBody = document.getElementById('chatBody');
+      var typing = document.getElementById('typing');
+      var answers = {
+        precio: {
+          q: '¿Cuánto cuesta el corte de dama?',
+          a: 'El corte de dama cuesta $350 e incluye lavado y peinado sencillo. Dura aproximadamente 60 minutos. ¿Te agendo una cita?'
+        },
+        cita: {
+          q: 'Quiero agendar una cita',
+          a: '¡Perfecto! Te puedo agendar hoy mismo. Tenemos espacio a las 12:30 pm y a las 5:00 pm. ¿Cuál te queda mejor? Solo necesito tu nombre para apartarla.'
+        },
+        horario: {
+          q: '¿Qué horarios tienen?',
+          a: 'Abrimos de lunes a sábado de 10:00 am a 7:00 pm. Y aunque el negocio cierre, yo sigo contestando y agendando aquí mismo, 24/7.'
+        }
+      };
+      function addMsg(cls, text){
+        var d = document.createElement('div');
+        d.className = 'msg ' + cls;
+        d.textContent = text;
+        var t = document.createElement('span');
+        t.className = 'time';
+        t.textContent = 'ahora';
+        d.appendChild(t);
+        chatBody.insertBefore(d, typing);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+      document.querySelectorAll('.q-chip').forEach(function(chip){
+        chip.addEventListener('click', function(){
+          var item = answers[chip.getAttribute('data-q')];
+          if (!item || chip.disabled) return;
+          chip.disabled = true;
+          addMsg('user', item.q);
+          typing.classList.add('on');
+          chatBody.scrollTop = chatBody.scrollHeight;
+          setTimeout(function(){
+            typing.classList.remove('on');
+            addMsg('bot', item.a);
+          }, 1100);
+        });
+      });
+
+      /* ---------- Quote builder ---------- */
+      var money = function(n){ return '$' + n.toLocaleString('es-MX'); };
+      var qLines = document.getElementById('qLines');
+      var qEmpty = document.getElementById('qEmpty');
+      var qTotalRow = document.getElementById('qTotalRow');
+      var qTotal = document.getElementById('qTotal');
+      var qMonthly = document.getElementById('qMonthly');
+      var qSend = document.getElementById('qSend');
+      function refreshQuote(){
+        var selected = Array.prototype.slice.call(document.querySelectorAll('.q-opt[aria-pressed="true"]'));
+        qLines.innerHTML = '';
+        var total = 0, monthly = 0, names = [];
+        selected.forEach(function(opt){
+          var price = parseInt(opt.getAttribute('data-price'), 10) || 0;
+          var mon = parseInt(opt.getAttribute('data-monthly') || '0', 10) || 0;
+          total += price; monthly += mon;
+          names.push(opt.getAttribute('data-name'));
+          var li = document.createElement('li');
+          var l = document.createElement('span'); l.textContent = opt.getAttribute('data-name');
+          var r = document.createElement('span'); r.textContent = price > 0 ? money(price) : 'A cotizar';
+          li.appendChild(l); li.appendChild(r); qLines.appendChild(li);
+        });
+        var has = selected.length > 0;
+        qEmpty.style.display = has ? 'none' : 'block';
+        qTotalRow.hidden = !has;
+        qTotal.textContent = money(total);
+        qMonthly.hidden = !(has && monthly > 0);
+        if (monthly > 0) qMonthly.textContent = 'Más ' + money(monthly) + ' al mes por el CRM con IA (después de tu demo gratis de 14 días).';
+        var text;
+        if (has) {
+          text = 'Hola 614 Labs, me interesa este paquete:\n' + names.map(function(n){ return '• ' + n; }).join('\n') +
+                 '\nTotal inicial estimado: ' + money(total) + (monthly > 0 ? ' + ' + money(monthly) + '/mes' : '') +
+                 '\n¿Me confirmas precio final y tiempos?';
+        } else {
+          text = 'Hola 614 Labs, quiero información de sus servicios.';
+        }
+        qSend.setAttribute('href', 'https://wa.me/526143043606?text=' + encodeURIComponent(text));
+      }
+      document.querySelectorAll('.q-opt').forEach(function(opt){
+        opt.addEventListener('click', function(){
+          opt.setAttribute('aria-pressed', opt.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+          refreshQuote();
+        });
+      });
+      refreshQuote();
+    </script>
+  </body>
+</html>
