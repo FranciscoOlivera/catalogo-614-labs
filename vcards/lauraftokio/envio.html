@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Enviar WhatsApp a Cliente</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2f4f1;
+        --surface: #ffffff;
+        --ink: #14201a;
+        --ink-soft: #4c5a52;
+        --line: #dde3dd;
+        --wa: #1faa55;
+        --wa-dark: #128c4a;
+        --wa-bubble: #dcf8c6;
+        --wa-bubble-ink: #1c2b21;
+        --chat-bg: #e7dfd3;
+        --error: #c0392b;
+        --focus: #1faa55;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1512;
+          --surface: #182019;
+          --ink: #eef4ef;
+          --ink-soft: #a7b5ab;
+          --line: #2b362d;
+          --wa: #25c05e;
+          --wa-dark: #1faa55;
+          --wa-bubble: #144d2e;
+          --wa-bubble-ink: #e6f5ea;
+          --chat-bg: #101a13;
+          --error: #ff8a7a;
+          --focus: #25c05e;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100dvh;
+        display: flex;
+        justify-content: center;
+        padding: 20px 16px 40px;
+      }
+      main {
+        width: 100%;
+        max-width: 480px;
+      }
+      h1 {
+        font-size: 1.55rem;
+        line-height: 1.15;
+        margin: 8px 0 6px;
+        letter-spacing: -0.01em;
+      }
+      .sub {
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+        line-height: 1.45;
+        margin: 0 0 22px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+      }
+      label {
+        display: block;
+        font-weight: 700;
+        font-size: 0.92rem;
+        margin: 0 0 8px;
+      }
+      label .opt {
+        font-weight: 500;
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+      }
+      .field { margin-bottom: 18px; }
+      .field:last-of-type { margin-bottom: 0; }
+      input {
+        width: 100%;
+        min-height: 56px;
+        font: inherit;
+        font-size: 1.15rem;
+        padding: 12px 14px;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+        outline: none;
+      }
+      input#nombre { font-size: 1.02rem; min-height: 50px; }
+      input:focus {
+        border-color: var(--focus);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent);
+      }
+      input.invalid { border-color: var(--error); }
+      .hint {
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        margin: 7px 2px 0;
+        min-height: 1.1em;
+      }
+      .hint.error { color: var(--error); font-weight: 600; }
+
+      .preview-label {
+        font-weight: 700;
+        font-size: 0.92rem;
+        margin: 24px 0 8px;
+      }
+      .chat {
+        background: var(--chat-bg);
+        border-radius: 18px;
+        padding: 16px 14px;
+      }
+      .bubble {
+        background: var(--wa-bubble);
+        color: var(--wa-bubble-ink);
+        border-radius: 12px;
+        border-top-right-radius: 2px;
+        padding: 10px 12px 8px;
+        max-width: 92%;
+        margin-left: auto;
+        font-size: 0.95rem;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        word-break: break-word;
+        box-shadow: 0 1px 1px rgba(0,0,0,0.12);
+      }
+      .bubble a {
+        color: #0b6e99;
+        text-decoration: underline;
+        word-break: break-all;
+      }
+      @media (prefers-color-scheme: dark) {
+        .bubble a { color: #7fd4ff; }
+      }
+      .bubble .time {
+        display: block;
+        text-align: right;
+        font-size: 0.72rem;
+        opacity: 0.65;
+        margin-top: 4px;
+      }
+
+      .send {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 60px;
+        margin-top: 22px;
+        border: 0;
+        border-radius: 14px;
+        background: var(--wa);
+        color: #fff;
+        font: inherit;
+        font-size: 1.12rem;
+        font-weight: 800;
+        cursor: pointer;
+        padding: 14px 16px;
+        transition: background 0.15s ease, transform 0.05s ease;
+      }
+      .send:hover { background: var(--wa-dark); }
+      .send:active { transform: scale(0.99); }
+      .send:disabled { opacity: 0.45; cursor: not-allowed; }
+      .send svg { flex: none; }
+      .note {
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+        margin: 12px 8px 0;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Enviar mi presentación por WhatsApp</h1>
+      <p class="sub">Escribe el número del cliente y se abre WhatsApp con tu mensaje de presentación y el link de tu tarjeta digital, listo para enviar.</p>
+
+      <div class="card">
+        <div class="field">
+          <label for="telefono">Número del cliente</label>
+          <input id="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="614 000 0000" aria-describedby="tel-hint" />
+          <p class="hint" id="tel-hint">10 dígitos, como lo marcas en México. Se agrega el +52 solo.</p>
+        </div>
+
+        <div class="field">
+          <label for="nombre">Nombre del cliente <span class="opt">(opcional, para saludarlo por su nombre)</span></label>
+          <input id="nombre" type="text" autocomplete="off" placeholder="Ej. Alejandra" />
+        </div>
+      </div>
+
+      <p class="preview-label">Así se verá el mensaje:</p>
+      <div class="chat">
+        <div class="bubble"><span id="preview"></span><span class="time" id="hora"></span></div>
+      </div>
+
+      <button class="send" id="enviar" type="button" disabled>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.25 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28"/></svg>
+        Enviar por WhatsApp
+      </button>
+      <p class="note">Se abre la conversación con ese cliente en WhatsApp; tú solo confirmas el envío.</p>
+    </main>
+
+    <script>
+      var TARJETA = "https://614labs.cuulabs.workers.dev/lauraftokio/";
+
+      var telInput = document.getElementById("telefono");
+      var nombreInput = document.getElementById("nombre");
+      var hint = document.getElementById("tel-hint");
+      var preview = document.getElementById("preview");
+      var enviarBtn = document.getElementById("enviar");
+
+      document.getElementById("hora").textContent =
+        new Date().toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
+
+      function soloDigitos(v) { return v.replace(/\D/g, ""); }
+
+      // Devuelve el número internacional (con 52) o null si no es válido.
+      function numeroInternacional() {
+        var d = soloDigitos(telInput.value);
+        if (d.length === 10) return "52" + d;
+        if (d.length === 12 && d.indexOf("52") === 0) return d;
+        if (d.length === 13 && d.indexOf("521") === 0) return "52" + d.slice(3);
+        return null;
+      }
+
+      function mensaje() {
+        var nombre = nombreInput.value.trim();
+        var saludo = nombre ? "Hola " + nombre + " 👋" : "Hola 👋";
+        return saludo + ", soy Laura Flores, Asesora Profesional de Ventas en Autotokio Nissan, Chihuahua 🚗\n\n" +
+          "Te comparto mi tarjeta de presentación digital 📇, te la dejo aquí:\n" +
+          TARJETA + "\n\n" +
+          "Ahí puedes ver en qué te puedo ayudar y contactarme cuando gustes 📲\n\n" +
+          "Quedo a tus órdenes 🙌";
+      }
+
+      function escaparHtml(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function actualizar() {
+        // En la vista previa el link se pinta como enlace destacado, igual que lo verá el cliente en WhatsApp.
+        preview.innerHTML = escaparHtml(mensaje()).split(escaparHtml(TARJETA)).join(
+          '<a href="' + TARJETA + '" target="_blank" rel="noopener">' + TARJETA + "</a>"
+        );
+        var d = soloDigitos(telInput.value);
+        var valido = numeroInternacional() !== null;
+        enviarBtn.disabled = !valido;
+        if (d.length === 0) {
+          telInput.classList.remove("invalid");
+          hint.classList.remove("error");
+          hint.textContent = "10 dígitos, como lo marcas en México. Se agrega el +52 solo.";
+        } else if (!valido) {
+          telInput.classList.add("invalid");
+          hint.classList.add("error");
+          hint.textContent = "Revisa el número: deben ser 10 dígitos.";
+        } else {
+          telInput.classList.remove("invalid");
+          hint.classList.remove("error");
+          hint.textContent = "Listo: se enviará al +" + numeroInternacional() + ".";
+        }
+      }
+
+      // Formatea el teléfono en grupos 3-3-4 mientras se escribe (solo números locales de 10 dígitos).
+      telInput.addEventListener("input", function () {
+        var d = soloDigitos(telInput.value);
+        if (d.length <= 10) {
+          var partes = [];
+          if (d.length > 0) partes.push(d.slice(0, 3));
+          if (d.length > 3) partes.push(d.slice(3, 6));
+          if (d.length > 6) partes.push(d.slice(6, 10));
+          telInput.value = partes.join(" ");
+        }
+        actualizar();
+      });
+      nombreInput.addEventListener("input", actualizar);
+
+      function enviar() {
+        var num = numeroInternacional();
+        if (!num) return;
+        var url = "https://wa.me/" + num + "?text=" + encodeURIComponent(mensaje());
+        window.open(url, "_blank");
+      }
+      enviarBtn.addEventListener("click", enviar);
+      telInput.addEventListener("keydown", function (e) { if (e.key === "Enter") enviar(); });
+      nombreInput.addEventListener("keydown", function (e) { if (e.key === "Enter") enviar(); });
+
+      actualizar();
+      telInput.focus();
+    </script>
+  </body>
+</html>
